@@ -1,0 +1,15 @@
+```mermaid
+graph TB
+    Client[Client / Browser] -->|HTTP 80| IGW["Internet Gateway"]
+    Client -->|SSH 22 Admin| IGW
+    IGW --> RT["Public Route Table"]
+    RT --> PS["Public Subnet 10.0.1.0/24"]
+    PS --> EC2["EC2 App Server<br/>Ubuntu | Nginx | IMDSv2"]
+    EC2 --> S3["S3 app-data<br/>SSE-S3 | Versioning"]
+    EC2 -.->|IAM Role| IAM["Scoped S3 Access"]
+    EC2 -.-> SG["Security Group<br/>HTTP public<br/>SSH restricted<br/>Egress 80/443"]
+    
+    classDef aws fill:#FF9900,stroke:#333,stroke-width:2px
+    classDef s3 fill:#FFBBCC,stroke:#333,stroke-width:2px
+    class IGW,RT,PS,EC2,IAM,SG aws
+    class S3 s3
