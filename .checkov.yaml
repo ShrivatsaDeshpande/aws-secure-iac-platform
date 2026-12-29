@@ -1,0 +1,14 @@
+# Findings accepted for this demo environment. The reasons are in SECURITY_DESIGN.md, section 5.2.
+# Anything not listed here fails the build.
+skip-check:
+  - CKV_AWS_260   # Public HTTP: the demo web server is meant to be reachable
+  - CKV_AWS_130   # Public subnet: no load balancer or NAT in the demo
+  - CKV_AWS_88    # Public IP on the instance: as above
+  - CKV_AWS_145   # SSE-S3 used instead of a customer-managed KMS key
+  - CKV_AWS_18    # S3 access logging not implemented
+  - CKV2_AWS_11   # VPC flow logs not implemented
+  - CKV2_AWS_12   # Default security group left unmanaged; nothing uses it
+  - CKV2_AWS_61   # No S3 lifecycle rules for short-lived demo data
+  - CKV2_AWS_62   # No S3 event notifications: nothing would consume them
+  - CKV_AWS_144   # No cross-region replication for demo data
+  - CKV_AWS_135   # EBS optimisation not set explicitly
